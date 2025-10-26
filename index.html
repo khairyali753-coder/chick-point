@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyDay Web</title>
+ <link rel="stylesheet" href="css/style14.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>MyDay Web</h2>
+    <ul>
+      <li>My Day</li>
+      <li>Important</li>
+      <li>Planned</li>
+      <li>All Tasks</li>
+    </ul>
+  </div>
+
+  <!-- Main Task View -->
+  <div class="main" id="taskView">
+    <h1>My Day</h1>
+    <p class="progress">Tuesday, October 7 — 0 of 2 completed</p>
+
+    <div class="task">
+      <p>Client meeting preparation</p>
+      <span class="label">Work</span>
+      <span class="tag">Today</span>
+      <span class="important">★</span>
+      
+    </div>
+
+    <div class="task">
+       <p>Front End Campus</p>
+      <span class="label">Work</span>
+      <span class="tag">Today</span>
+      
+    </div>
+
+    <button class="add-btn" onclick="toggleView()">+ Add Task</button>
+  </div>
+
+  <!-- Add Task Form -->
+  <div class="container" id="addTaskView">
+    <h2>Add New Task</h2>
+       <p>create a new task with details like priority, tags,and due date</p>
+    <div class="form-group">
+      <label for="title">Title*</label>
+      <input type="text" id="title" placeholder="What do you want to do?">
+      <small>Press Enter to add, Shift+Enter to add and stay open</small>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="due-date">Due Date</label>
+      <input type="date" id="due-date">
+      <div class="quick-date">
+        <button>Today</button>
+        <button>Tomorrow</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Priority</label>
+      <div class="priority-options">
+        <button>Low</button>
+        <button class="selected">Medium</button>
+        <button>High</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tags">Tags</label>
+      <input type="text" id="tags" placeholder="Press Enter to add tag">
+      <small>Max 6 tags</small>
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status">
+        <option>To Do</option>
+        <option>In Progress</option>
+        <option>Done</option>
+      </select>
+    </div>
+
+    
+
+    <button class="back-btn" onclick="toggleView()">← Back to Tasks</button>
+  </div>
+
+  <script>
+    function toggleView() {
+      const taskView = document.getElementById('taskView');
+      const addTaskView = document.getElementById('addTaskView');
+      taskView.style.display = taskView.style.display === 'none' ? 'block' : 'none';
+      addTaskView.style.display = addTaskView.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Start with task view visible
+    document.getElementById('taskView').style.display = 'block';
+    document.getElementById('addTaskView').style.display = 'none';
+  </script>
+
+</body>
+</html>
+
